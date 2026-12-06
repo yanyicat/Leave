@@ -7,6 +7,9 @@
   <meta name="mobile-web-app-capable" content="yes">
   <title>榛葉 秘密房間</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-cocoa: #241615;
@@ -28,12 +31,12 @@
       overflow: hidden;
       overscroll-behavior: none;
       background-color: var(--bg-cocoa);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      font-family: 'Zen Maru Gothic', "Noto Sans TC", sans-serif;
       color: var(--cocoa-dark);
       user-select: none;
       -webkit-user-select: none;
     }
-    .font-serif-tc { font-family: "Noto Serif TC", Georgia, serif; }
+    .font-serif-tc { font-family: 'Noto Serif TC', Georgia, serif; }
 
     canvas {
       image-rendering: -moz-crisp-edges;
@@ -248,7 +251,7 @@
     </div>
   </div>
 
-  <!-- ==================== 彈窗 1：OC 像素小人工作室（站立/坐姿/睡覺三態自訂 + 獨立縮放拉桿） ==================== -->
+  <!-- ==================== 彈窗 1：OC 像素小人工作室 ==================== -->
   <div id="modal-avatar" class="fixed inset-0 bg-[#241615]/75 backdrop-blur-xs hidden items-center justify-center p-3 md:p-5 z-50">
     <div class="argyle-sheet px-modal w-full max-w-3xl max-h-[90dvh] flex flex-col overflow-hidden">
       <div class="bg-[#F4DFDC] border-b-3 border-[#4A3533] px-5 py-3 flex items-center justify-between" style="border-bottom-width:3px;">
@@ -301,7 +304,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           <div class="md:col-span-5 flex flex-col items-center bg-[#FFF9F8] border-2 border-[#4A3533] rounded-2xl p-4">
-            <span class="text-[11px] font-bold text-[#987470] mb-2">日系 Q 版點陣造型預覽</span>
+            <span class="text-[11px] font-bold text-[#987470] mb-2">22×26 日系 Q 版點陣預覽</span>
             <canvas id="avatar-preview-canvas" width="168" height="216" class="w-36 h-48 bg-[#FEF2F1] border-2 border-[#BFA9A6] rounded-xl"></canvas>
             <div class="mt-2.5 flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-[#4A3533]">
               <label class="flex items-center gap-1.5 cursor-pointer">
@@ -629,12 +632,11 @@
         <button onclick="closeModal('modal-audio')" class="font-bold text-lg text-[#987470]">✕</button>
       </div>
 
-      <!-- 1. 跟隨天空的輕柔連續和弦背景音樂 -->
       <div class="bg-[#FFF9F8] border-2 border-[#4A3533] rounded-2xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
           <div>
-            <div class="text-xs font-bold text-[#4A3533]">天空專屬輕柔背景音樂（和弦鋼琴）</div>
-            <div id="bgm-sky-label" class="text-[11px] font-bold text-[#987470]">目前天空：暮色星河八音盒圓舞曲</div>
+            <div class="text-xs font-bold text-[#4A3533]">天空專屬輕柔背景音樂（多層和弦琶音）</div>
+            <div id="bgm-sky-label" class="text-[11px] font-bold text-[#987470]">目前天空：暮色星河・柔光圓舞曲</div>
           </div>
           <button id="btn-bgm-toggle" onclick="toggleRoomBgm()" class="px-action px-3 py-1.5 text-xs font-bold bg-[#FEF2F1] text-[#4A3533]">
             開啟音樂
@@ -652,7 +654,6 @@
         </div>
       </div>
 
-      <!-- 2. 可多軌自由混音的白噪音音效 -->
       <div class="bg-[#FFF9F8] border-2 border-[#BFA9A6] rounded-2xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-[#4A3533]">療癒白噪音（可多項同時混音）</span>
@@ -667,10 +668,9 @@
     </div>
   </div>
 
-  <!-- ==================== 彈窗 10：星穹音律 4K 音樂節奏小遊戲（1~2 分鐘完整曲目） ==================== -->
+  <!-- ==================== 彈窗 10：星穹音律 4K 音樂節奏小遊戲 ==================== -->
   <div id="modal-rhythm" class="fixed inset-0 bg-[#1B1326] hidden flex-col z-50 select-none" style="padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);">
 
-    <!-- 畫面 A：先選擇歌曲大廳介面 -->
     <div id="rg-lobby-view" class="flex-1 flex flex-col overflow-hidden bg-gradient-to-b from-[#231934] via-[#2D203E] to-[#1B1326] text-[#FEF2F1]">
       <div class="px-4 py-3 bg-[#241615]/90 border-b-2 border-[#BFA9A6]/40 flex items-center justify-between">
         <button onclick="closeRhythmGame()" class="px-3 py-1.5 rounded-xl bg-[#FEF2F1] text-[#4A3533] border-2 border-[#4A3533] font-bold text-xs active:translate-y-0.5">返回房間</button>
@@ -696,7 +696,6 @@
       </div>
     </div>
 
-    <!-- 畫面 B：實際演奏打擊畫面 -->
     <div id="rg-play-view" class="hidden flex-1 flex-col overflow-hidden">
       <div class="px-3 py-2.5 bg-[#241615]/90 border-b-2 border-[#BFA9A6]/40 flex items-center justify-between gap-2 text-[#FEF2F1]">
         <div class="flex items-center gap-1.5">
@@ -723,7 +722,6 @@
       <div class="relative flex-1 w-full overflow-hidden">
         <canvas id="rhythm-canvas" class="w-full h-full block touch-none"></canvas>
 
-        <!-- 暫停遮罩 -->
         <div id="rg-pause-mask" class="hidden absolute inset-0 bg-[#181024]/78 backdrop-blur-xs flex-col items-center justify-center gap-3 text-[#FEF2F1]">
           <div class="text-lg font-bold tracking-widest">演奏暫停中</div>
           <div class="flex flex-wrap justify-center gap-2">
@@ -734,7 +732,6 @@
           </div>
         </div>
 
-        <!-- 曲終結算卡片 -->
         <div id="rg-result-mask" class="hidden absolute inset-0 bg-[#181024]/82 backdrop-blur-xs flex-col items-center justify-center p-4">
           <div class="argyle-sheet px-modal w-full max-w-sm p-5 text-center space-y-3">
             <div id="rg-res-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border-2 border-[#4A3533] text-xs font-black"></div>
@@ -763,7 +760,7 @@
     /* ==========================================================================
        1. 2 倍超精細 2:1 等角點陣網格系統 (540×880 離屏畫布)
        ========================================================================== */
-    const STORAGE_KEY = 'pixel_iso_oc_room_hires_v11';
+    const STORAGE_KEY = 'pixel_iso_oc_room_hires_v12';
     const PIX_W = 540;
     const PIX_H = 880;
 
@@ -1787,9 +1784,9 @@
     }
 
     /* ==========================================================================
-       5. 全新重畫：28×36 圓潤精緻日系 Q 版點陣精靈（支持站立/坐姿/睡覺三態 PNG）
+       5. 22×26 迷你日系 Q 版點陣小人渲染器（單一乾淨版本，無重複嵌套）
        ========================================================================== */
-function shadeHex(hex, amt) {
+    function shadeHex(hex, amt) {
       let c = hex.replace('#', '');
       if (c.length === 3) c = c.split('').map(x => x + x).join('');
       const num = parseInt(c, 16);
@@ -1799,95 +1796,6 @@ function shadeHex(hex, amt) {
       return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
     }
 
-    function drawCuteChibiSprite(ctx, cx, footY, av, tick = 0, walkPhase = 0, isSitting = false, isSleeping = false) {
-      const hMain = av.hairColor || '#7A6363';
-      const hDark = shadeHex(hMain, -26);
-      const hLight = shadeHex(hMain, 34);
-      const hTip = av.tipColor || '#F3B4C2';
-      const oMain = av.outfitColor || '#FFF9F8';
-      const oShadow = shadeHex(oMain, -22);
-      const rCol = av.ribbonColor || '#6D4E4B';
-      const eyeCol = av.eyeColor || '#4A3533';
-
-      const pal = {
-        'O': PAL.outline,
-        'H': hMain,
-        'D': hDark,
-        'L': hLight,
-        'T': av.gradientMode !== 'none' ? hTip : hMain,
-        'S': PAL.skin,
-        'B': '#F29EB0',
-        'E': eyeCol,
-        'W': PAL.pureWhite,
-        'C': oMain,
-        'V': oShadow,
-        'R': rCol
-      };
-
-      const grid = [
-        ".....OOOOOOOO.....",
-        "...OOHHHHHHHHOO...",
-        "..OHHHLLLLLLHHHO..",
-        ".OHHHHHHHHHHHHHHO.",
-        ".OHHHDDDDDDDDHHHO.",
-        ".OHHDSSSSSSSSDHHO.",
-        ".OHHSSSSSSSSSSHHHO",
-        "OOHHSSSSSSSSSSHHHO",
-        "OSHHSESSSSSSESHSHO",
-        "OOHHSSSSSSSSSSHHHO",
-        ".OHTBSSSSSSSSBTHO.",
-        ".OHTTTOOOOOOOTTTHO",
-        "OHTTTTOWWRRWWOHTTO",
-        "OHTTTOCCCCCCCCOTTO",
-        ".OOTTOCCCCCCCCOTOO",
-        "..OOTOVVVVVVVVOTOO",
-        "...OOOWWWWWWWWOOO.",
-        ".....OOOOOOOOOO...",
-        "......OSSOSSO.....",
-        "......OSSOSSO.....",
-        "......ORROORRO....",
-        ".......OOOOOO.....",
-        "..................",
-        ".................."
-      ].map(r => r.split(''));
-
-      if (av.bangs === 'blunt') {
-        for (let x = 4; x <= 13; x++) grid[5][x] = 'H';
-      } else if (av.bangs === 'hime') {
-        for (let x = 4; x <= 13; x++) grid[5][x] = 'H';
-        grid[6][4] = 'H'; grid[6][13] = 'H';
-        grid[7][4] = 'H'; grid[7][13] = 'H';
-        grid[8][4] = 'H'; grid[8][13] = 'H';
-      } else {
-        grid[6][5] = 'H'; grid[6][12] = 'H';
-        grid[7][4] = 'H'; grid[7][13] = 'H';
-      }
-
-      if (av.hairstyle === 'bob') {
-        grid[12][0] = '.'; grid[12][1] = '.'; grid[12][16] = '.'; grid[12][17] = '.';
-        grid[13][0] = '.'; grid[13][1] = '.'; grid[13][16] = '.'; grid[13][17] = '.';
-        grid[14][1] = '.'; grid[14][16] = '.';
-      } else if (av.hairstyle === 'twintails' || av.hairstyle === 'lowtwins') {
-        const ty = av.hairstyle === 'twintails' ? 4 : 8;
-        grid[ty][1] = 'W'; grid[ty][16] = 'W';
-        for (let y = ty + 1; y <= ty + 6; y++) {
-          const col = y >= ty + 4 ? 'T' : 'H';
-          grid[y][0] = 'O'; grid[y][1] = col;
-          grid[y][16] = col; grid[y][17] = 'O';
-        }
-      }
-
-      if (av.gradientMode === 'streaks') {
-        grid[7][4] = 'T'; grid[8][4] = 'T';
-        grid[7][13] = 'T'; grid[8][13] = 'T';
-      }
-
-      const blink = isSleeping || ((tick % 160) > 153);
-      if (blink) {
-        grid[8][5] = 'O'; grid[8][12] = 'O';
-    /* ==========================================================================
-       22×26 迷你日系 Q 版點陣小人渲染器（保留 OC 髮色漸層/洋裝/緞帶/坐姿/睡覺）
-       ========================================================================== */
     function drawCuteChibiSprite(ctx, cx, footY, av, tick = 0, walkPhase = 0, isSitting = false, isSleeping = false) {
       const W = 22, H = 26, FX = 7, FY = 10;
       const g = Array.from({ length: H }, () => Array(W).fill(null));
@@ -2006,10 +1914,8 @@ function shadeHex(hex, amt) {
 
       const styleObj = hairLayers[av.hairstyle] || hairLayers.longwave;
 
-      // 1. 後髮
       styleObj.back();
 
-      // 2. 身體與四肢（坐姿/睡覺時收起雙腿）
       put(3, 5, skinDark);
       put(4, 5, skinDark);
       rect(1, 6, 1, 3, skinCol);
@@ -2024,7 +1930,6 @@ function shadeHex(hex, amt) {
         row(13, 4, 6, rDark);
       }
 
-      // 3. 洛麗塔 / 洋裝 / 睡裙
       if (av.outfit === 'nightgown') {
         rect(1, 5, 6, 6, oMain);
         rect(1, 5, 1, 6, whiteCol);
@@ -2036,7 +1941,6 @@ function shadeHex(hex, amt) {
         put(3, 6, rCol);
         put(4, 6, rCol);
       } else {
-        // 蛋糕荷葉邊洛麗塔洋裝
         row(5, 2, 5, oMain);
         rect(1, 6, 6, 2, oMain);
         rect(0, 8, 8, 3, oMain);
@@ -2048,7 +1952,6 @@ function shadeHex(hex, amt) {
         put(6, 9, rCol);
       }
 
-      // 4. 臉部（8×5 像素 + 左右耳各 1 格）
       rect(0, 0, 8, 5, skinCol);
       put(-1, 2, skinCol);
       put(-1, 3, skinCol);
@@ -2060,19 +1963,16 @@ function shadeHex(hex, amt) {
         row(2, 0, 2, lashCol);
         row(2, 5, 7, lashCol);
       } else {
-        // 左眼（1×2 像素豆豆眼＋高光）
         put(1, 1, lashCol);
         put(1, 2, eyeCol);
         put(1, 3, eyeHi);
         put(1, 2, whiteCol);
-        // 右眼
         put(6, 1, lashCol);
         put(6, 2, eyeCol);
         put(6, 3, eyeHi);
         put(6, 2, whiteCol);
       }
 
-      // 腮紅與小嘴
       put(0, 3, blushCol);
       put(7, 3, blushCol);
       if (!isSleeping) {
@@ -2080,7 +1980,6 @@ function shadeHex(hex, amt) {
         put(4, 4, '#d98a96');
       }
 
-      // 5. 前髮與髮絲高光
       styleObj.front();
       [[2, -4], [3, -4], [1, -3], [5, -3]].forEach(([x, y]) => {
         const px = FX + x;
@@ -2094,14 +1993,12 @@ function shadeHex(hex, amt) {
         put(7, 2, tipOrHair);
       }
 
-      // 6. 星辰白緞帶頭飾
       if (av.starPin !== false) {
         rect(6, -6, 2, 2, whiteCol);
         put(7, -5, oShadow);
         put(8, -4, whiteCol);
       }
 
-      // 7. 懷抱小熊（睡覺或勾選時）
       if (av.holdBear || isSleeping) {
         rect(2, 7, 4, 3, whiteCol);
         put(1, 8, blushCol);
@@ -2112,7 +2009,6 @@ function shadeHex(hex, amt) {
         put(6, 7, skinCol);
       }
 
-      // 8. 柔和外框描邊
       const outlineCol = PAL.outline;
       const out = g.map(r => r.slice());
       for (let y = 0; y < H; y++) {
@@ -2164,34 +2060,6 @@ function shadeHex(hex, amt) {
         }
       }
 
-      drawCuteChibiSprite(ctx, cx, footY, av, tick, walkPhase, isSitting, false);
-    }
-
-
-    function drawPixelGirlSprite(ctx, cx, footY, av, tick = 0, walkPhase = 0, isSitting = false) {
-      // 1. 坐在沙發上且有自繪坐姿 PNG 時優先使用坐姿圖
-      if (isSitting && av.customSitUrl) {
-        const im = getImg(av.customSitUrl);
-        if (im) {
-          const sc = av.customSitScale || 1.0;
-          const bob = (Math.floor(tick / 32) % 2) * 2;
-          drawImageContain(ctx, im, cx, footY + 10 - bob, Math.round(80 * sc), Math.round(96 * sc));
-          return;
-        }
-      }
-
-      // 2. 平時站立/走動且有自繪站立 PNG 時使用站立圖
-      if (av.customSpriteUrl) {
-        const im = getImg(av.customSpriteUrl);
-        if (im) {
-          const sc = av.customSpriteScale || 1.0;
-          const bob = walkPhase !== 0 ? Math.abs(Math.sin(walkPhase)) * 4 : (Math.floor(tick / 28) % 2) * 2;
-          drawImageContain(ctx, im, cx, footY - bob + (isSitting ? 10 : 0), Math.round(84 * sc), Math.round(108 * sc));
-          return;
-        }
-      }
-
-      // 3. 內建圓潤日系 Q 版點陣精靈
       drawCuteChibiSprite(ctx, cx, footY, av, tick, walkPhase, isSitting, false);
     }
 
@@ -2292,7 +2160,7 @@ function shadeHex(hex, amt) {
     }
 
     /* ==========================================================================
-       7. 輕柔連續和弦鋼琴 BGM（隨天空切換）與多軌白噪音引擎
+       7. 輕柔豐富連續和弦鋼琴 BGM（隨天空切換）與多軌白噪音引擎
        ========================================================================== */
     const roomAudio = {
       ctx: null,
@@ -2305,41 +2173,38 @@ function shadeHex(hex, amt) {
       wnNodes: {}
     };
 
-    // 雙聲部連續和弦進行（每拍伴隨溫暖低音和弦 + 柔和延音琶音，旋律綿延不斷）
+    // 三聲部連貫編曲：[低音根音, 和弦五度/三度, 高音旋律, 延音秒數]
     const SKY_BGM_DATA = [
       {
         label: '目前天空：暮色星河・柔光圓舞曲',
-        stepMs: 460,
-        // [低音和弦頻率, 旋律高音頻率, 延音秒數]
+        stepMs: 360,
         phrases: [
-          [261.63, 659.25, 1.6], [0, 783.99, 1.2], [0, 987.77, 1.4],
-          [220.00, 880.00, 1.6], [0, 783.99, 1.2], [0, 659.25, 1.4],
-          [174.61, 698.46, 1.6], [0, 880.00, 1.2], [0, 1046.50, 1.4],
-          [196.00, 783.99, 1.8], [0, 659.25, 1.4], [0, 587.33, 1.5],
-          [261.63, 523.25, 1.6], [0, 659.25, 1.2], [0, 783.99, 1.4],
-          [220.00, 659.25, 1.6], [0, 587.33, 1.2], [0, 523.25, 1.4],
-          [174.61, 587.33, 1.6], [0, 659.25, 1.2], [0, 783.99, 1.4],
-          [196.00, 523.25, 2.2], [0, 0, 1.0], [0, 0, 1.0]
+          [261.63, 392.00, 659.25, 1.3], [0, 493.88, 783.99, 1.1], [0, 523.25, 987.77, 1.2],
+          [220.00, 329.63, 880.00, 1.3], [0, 392.00, 783.99, 1.1], [0, 440.00, 659.25, 1.2],
+          [174.61, 261.63, 698.46, 1.3], [0, 349.23, 880.00, 1.1], [0, 440.00, 1046.50, 1.2],
+          [196.00, 293.66, 783.99, 1.4], [0, 392.00, 659.25, 1.1], [0, 493.88, 587.33, 1.2],
+          [261.63, 392.00, 523.25, 1.3], [0, 493.88, 659.25, 1.1], [0, 523.25, 783.99, 1.2],
+          [220.00, 329.63, 659.25, 1.3], [0, 392.00, 587.33, 1.1], [0, 440.00, 523.25, 1.4]
         ]
       },
       {
         label: '目前天空：靜謐星夜・夢境搖籃曲',
-        stepMs: 540,
+        stepMs: 420,
         phrases: [
-          [220.00, 659.25, 1.8], [0, 783.99, 1.4], [0, 987.77, 1.6], [0, 1174.66, 1.8],
-          [174.61, 1046.50, 1.8], [0, 987.77, 1.4], [0, 783.99, 1.6], [0, 659.25, 1.8],
-          [196.00, 587.33, 1.8], [0, 783.99, 1.4], [0, 987.77, 1.6], [0, 880.00, 1.8],
-          [164.81, 659.25, 2.2], [0, 587.33, 1.6], [0, 523.25, 2.2], [0, 0, 1.2]
+          [220.00, 329.63, 659.25, 1.5], [0, 440.00, 783.99, 1.2], [0, 493.88, 987.77, 1.3], [0, 587.33, 1174.66, 1.4],
+          [174.61, 261.63, 1046.50, 1.5], [0, 349.23, 987.77, 1.2], [0, 440.00, 783.99, 1.3], [0, 523.25, 659.25, 1.4],
+          [196.00, 293.66, 587.33, 1.5], [0, 392.00, 783.99, 1.2], [0, 493.88, 987.77, 1.3], [0, 587.33, 880.00, 1.4],
+          [164.81, 246.94, 659.25, 1.6], [0, 329.63, 587.33, 1.3], [0, 392.00, 523.25, 1.6], [0, 493.88, 659.25, 1.5]
         ]
       },
       {
         label: '目前天空：晨光晴空・微風晨曦曲',
-        stepMs: 400,
+        stepMs: 320,
         phrases: [
-          [261.63, 523.25, 1.4], [0, 659.25, 1.1], [0, 783.99, 1.2], [0, 1046.50, 1.5],
-          [196.00, 987.77, 1.4], [0, 783.99, 1.1], [0, 659.25, 1.2], [0, 783.99, 1.5],
-          [220.00, 880.00, 1.4], [0, 783.99, 1.1], [0, 659.25, 1.2], [0, 587.33, 1.5],
-          [174.61, 659.25, 1.6], [0, 587.33, 1.3], [0, 523.25, 2.0], [0, 0, 1.0]
+          [261.63, 392.00, 523.25, 1.2], [0, 493.88, 659.25, 1.0], [0, 523.25, 783.99, 1.1], [0, 659.25, 1046.50, 1.2],
+          [196.00, 293.66, 987.77, 1.2], [0, 392.00, 783.99, 1.0], [0, 493.88, 659.25, 1.1], [0, 587.33, 783.99, 1.2],
+          [220.00, 329.63, 880.00, 1.2], [0, 440.00, 783.99, 1.0], [0, 523.25, 659.25, 1.1], [0, 659.25, 587.33, 1.2],
+          [174.61, 261.63, 659.25, 1.3], [0, 349.23, 587.33, 1.1], [0, 440.00, 523.25, 1.5], [0, 392.00, 659.25, 1.4]
         ]
       }
     ];
@@ -2361,42 +2226,57 @@ function shadeHex(hex, amt) {
       return roomAudio.ctx;
     }
 
-    // 柔美鋼琴/八音盒雙層濾波音色（帶低通濾波與溫暖延音，不刺耳）
-    function playSoftPianoVoice(ctx, freq, duration, vol, isBass = false) {
+    function playSoftPianoVoice(ctx, freq, duration, vol, voiceKind = 'lead') {
       if (!freq || vol <= 0.001) return;
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
-      const oscSub = ctx.createOscillator();
+      const oscOver = ctx.createOscillator();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
+      const overGain = ctx.createGain();
 
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
+      if (voiceKind === 'bass') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        oscOver.type = 'triangle';
+        oscOver.frequency.setValueAtTime(freq * 2, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(480, now);
+        overGain.gain.value = 0.22;
+      } else if (voiceKind === 'pad') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        oscOver.type = 'sine';
+        oscOver.frequency.setValueAtTime(freq * 1.5, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(950, now);
+        overGain.gain.value = 0.14;
+      } else {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        oscOver.type = 'sine';
+        oscOver.frequency.setValueAtTime(freq * 2, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1650, now);
+        overGain.gain.value = 0.28;
+      }
 
-      oscSub.type = 'triangle';
-      oscSub.frequency.setValueAtTime(isBass ? freq * 2 : freq * 0.5, now);
-
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(isBass ? 520 : 1400, now);
-
-      const peak = (isBass ? 0.055 : 0.075) * vol;
+      const scaleMap = { bass: 0.055, pad: 0.032, lead: 0.072 };
+      const peak = (scaleMap[voiceKind] || 0.06) * vol;
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(peak, now + 0.06);
+      gain.gain.linearRampToValueAtTime(peak, now + 0.05);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-      const subGain = ctx.createGain();
-      subGain.gain.value = 0.25;
-
       osc.connect(filter);
-      oscSub.connect(subGain);
-      subGain.connect(filter);
+      oscOver.connect(overGain);
+      overGain.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
 
       osc.start(now);
-      oscSub.start(now);
+      oscOver.start(now);
       osc.stop(now + duration + 0.05);
-      oscSub.stop(now + duration + 0.05);
+      oscOver.stop(now + duration + 0.05);
     }
 
     function playBgmStep() {
@@ -2409,9 +2289,10 @@ function shadeHex(hex, amt) {
 
       try {
         const ctx = ensureRoomAudioCtx();
-        const [bassFreq, leadFreq, dur] = step;
-        if (bassFreq > 0) playSoftPianoVoice(ctx, bassFreq, dur * 1.45, roomAudio.bgmVol, true);
-        if (leadFreq > 0) playSoftPianoVoice(ctx, leadFreq, dur, roomAudio.bgmVol, false);
+        const [bassFreq, padFreq, leadFreq, dur] = step;
+        if (bassFreq > 0) playSoftPianoVoice(ctx, bassFreq, dur * 1.6, roomAudio.bgmVol, 'bass');
+        if (padFreq > 0) playSoftPianoVoice(ctx, padFreq, dur * 1.35, roomAudio.bgmVol, 'pad');
+        if (leadFreq > 0) playSoftPianoVoice(ctx, leadFreq, dur, roomAudio.bgmVol, 'lead');
       } catch (e) {}
     }
 
@@ -3848,12 +3729,11 @@ function shadeHex(hex, amt) {
     }
 
     /* ==========================================================================
-       12. 三天空主題 4K 音樂節奏小遊戲（1分15秒~1分35秒完整樂章 + 連續伴奏）
+       12. 三天空主題 4K 音樂節奏小遊戲（含雙押難度 + 1~2 分鐘完整樂章）
        ========================================================================== */
-    const RG_STORAGE_KEY = 'oc_room_rhythm_records_v2';
+    const RG_STORAGE_KEY = 'oc_room_rhythm_records_v3';
 
-    // 動態組裝 1 分 15 秒 ～ 1 分 35 秒的完整四段式曲目（前奏 -> 主歌 -> 副歌 -> 尾奏）
-    function buildFullSongChart(theme, bpm, motifA, motifB, chorusMotif, repeats) {
+    function buildFullSongChart(bpm, motifA, motifB, chorusMotif, repeats, includeDoubles = false) {
       const notes = [];
       const fullPattern = [
         ...motifA, ...motifA,
@@ -3863,7 +3743,13 @@ function shadeHex(hex, amt) {
       ];
       for (let r = 0; r < repeats; r++) {
         for (let i = 0; i < fullPattern.length; i++) {
-          notes.push(fullPattern[i]);
+          const item = fullPattern[i];
+          notes.push(item);
+          // 雙押難度：在特定段落加入同時需要按兩顆鍵的雙押音符
+          if (includeDoubles && i % 4 === 2) {
+            const partnerLane = (item[0] + 2) % 4;
+            notes.push([partnerLane, item[1] * 1.25, true]);
+          }
         }
       }
       return notes;
@@ -3873,46 +3759,49 @@ function shadeHex(hex, amt) {
       {
         id: 0,
         name: '暮色星河圓舞曲',
-        sub: '晚霞愛心晶石鍵 ・ 時長 01:28',
+        sub: '晚霞愛心晶石鍵 ・ 01:28 ・ 柔和入門',
         theme: 'twilight',
         gradCss: 'linear-gradient(135deg, #3D315B, #9E6B8B, #F5B89E)',
         bpm: 108,
         notesSeq: buildFullSongChart(
-          'twilight', 108,
+          108,
           [[0, 523.25], [2, 659.25], [3, 783.99], [1, 659.25], [0, 587.33], [2, 698.46], [3, 880.00], [1, 698.46]],
           [[0, 440.00], [1, 523.25], [2, 659.25], [3, 783.99], [2, 698.46], [1, 587.33], [0, 493.88], [3, 783.99]],
           [[3, 1046.50], [2, 880.00], [1, 783.99], [0, 659.25], [2, 880.00], [3, 987.77], [1, 783.99], [0, 659.25]],
-          2
+          2,
+          false
         )
       },
       {
         id: 1,
         name: '靜謐星夜流星曲',
-        sub: '星芒流星判定鍵 ・ 時長 01:18',
+        sub: '星芒流星判定鍵 ・ 01:18 ・ 雙押進階難度',
         theme: 'starry',
         gradCss: 'linear-gradient(135deg, #141129, #2A2250, #4C3D7A)',
         bpm: 122,
         notesSeq: buildFullSongChart(
-          'starry', 122,
+          122,
           [[3, 987.77], [2, 880.00], [1, 783.99], [0, 659.25], [1, 783.99], [3, 1174.66], [2, 987.77], [0, 783.99]],
           [[0, 587.33], [2, 783.99], [1, 880.00], [3, 1046.50], [2, 987.77], [1, 880.00], [3, 1174.66], [0, 659.25]],
           [[3, 1318.51], [2, 1174.66], [1, 987.77], [0, 880.00], [1, 783.99], [2, 880.00], [3, 987.77], [1, 1174.66]],
-          2
+          2,
+          true
         )
       },
       {
         id: 2,
         name: '晨光晴空雲朵謠',
-        sub: '蓬鬆白雲朵按鍵 ・ 時長 01:22',
+        sub: '蓬鬆白雲朵按鍵 ・ 01:22 ・ 輕快旋律',
         theme: 'daylight',
         gradCss: 'linear-gradient(135deg, #5AA9E6, #8EC5FC, #CBE4FF)',
         bpm: 116,
         notesSeq: buildFullSongChart(
-          'daylight', 116,
+          116,
           [[0, 523.25], [1, 587.33], [2, 659.25], [3, 783.99], [2, 659.25], [3, 880.00], [1, 783.99], [0, 659.25]],
           [[1, 587.33], [2, 698.46], [3, 880.00], [2, 783.99], [0, 523.25], [2, 659.25], [1, 587.33], [3, 523.25]],
           [[0, 659.25], [1, 783.99], [2, 880.00], [3, 1046.50], [1, 880.00], [2, 783.99], [0, 659.25], [3, 783.99]],
-          2
+          2,
+          false
         )
       }
     ];
@@ -3935,10 +3824,10 @@ function shadeHex(hex, amt) {
       } catch (e) {}
     }
 
-    function playRgTone(freq, theme, isAccompaniment = false) {
+    function playRgTone(freq, theme, voiceKind = 'lead') {
       try {
         const ctx = ensureRoomAudioCtx();
-        playSoftPianoVoice(ctx, freq, isAccompaniment ? 0.85 : 0.65, isAccompaniment ? 0.35 : 0.85, isAccompaniment);
+        playSoftPianoVoice(ctx, freq, voiceKind === 'bass' ? 0.9 : 0.65, voiceKind === 'bass' ? 0.35 : 0.85, voiceKind);
       } catch (e) {}
     }
 
@@ -4061,6 +3950,7 @@ function shadeHex(hex, amt) {
       rgState.notes = song.notesSeq.map((item, idx) => ({
         lane: item[0],
         freq: item[1],
+        isDouble: !!item[2],
         time: idx * beatSec,
         hit: false,
         missed: false
@@ -4111,7 +4001,7 @@ function shadeHex(hex, amt) {
       const song = RG_SONGS[rgState.songId];
       if (!rgState.playing || rgState.paused) {
         const previewFreqs = [523.25, 659.25, 783.99, 1046.50];
-        playRgTone(previewFreqs[lane], song.theme, false);
+        playRgTone(previewFreqs[lane], song.theme, 'lead');
         return;
       }
 
@@ -4129,15 +4019,15 @@ function shadeHex(hex, amt) {
 
       if (target && minDiff <= 0.24) {
         target.hit = true;
-        playRgTone(target.freq, song.theme, false);
+        playRgTone(target.freq, song.theme, 'lead');
         rgState.combo++;
         if (minDiff <= 0.11) {
           rgState.perf++;
-          rgState.score += 1000 + rgState.combo * 15;
-          spawnRgJudge(lane, 'PERFECT', '#F7D275');
+          rgState.score += (target.isDouble ? 1500 : 1000) + rgState.combo * 15;
+          spawnRgJudge(lane, target.isDouble ? 'DOUBLE!' : 'PERFECT', '#F7D275');
         } else {
           rgState.great++;
-          rgState.score += 600 + rgState.combo * 8;
+          rgState.score += (target.isDouble ? 900 : 600) + rgState.combo * 8;
           spawnRgJudge(lane, 'GREAT', '#FEF2F1');
         }
         spawnRgHitParticles(lane, song.theme);
@@ -4276,15 +4166,14 @@ function shadeHex(hex, amt) {
         rgState.lastTs = now;
         rgState.songTime += dt;
 
-        // 連續柔和和弦伴奏鋪底（每拍自動伴隨低音和弦進行，讓音樂連續好聽）
         const beatSec = 60 / song.bpm;
         const curBeat = Math.floor(rgState.songTime / beatSec);
         if (curBeat >= 0 && curBeat !== rgState.lastBeatPlayed && curBeat < rgState.notes.length) {
           rgState.lastBeatPlayed = curBeat;
-          if (curBeat % 4 === 0) {
+          if (curBeat % 2 === 0) {
             const chordRoots = [261.63, 220.00, 174.61, 196.00];
             const root = chordRoots[Math.floor(curBeat / 4) % chordRoots.length];
-            playRgTone(root, theme, true);
+            playRgTone(root, theme, 'bass');
           }
           updateRgHud();
         }
@@ -4391,17 +4280,26 @@ function shadeHex(hex, amt) {
         if (ny < -50 || ny > H + 40) continue;
         const cx = padX + (n.lane + 0.5) * laneW;
 
+        // 雙押音符外框高亮提示
+        if (n.isDouble) {
+          ctx.save();
+          ctx.strokeStyle = '#FF9E6D';
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(cx - laneW * 0.36, ny - 22, laneW * 0.72, 44);
+          ctx.restore();
+        }
+
         if (theme === 'daylight') {
-          drawCloudShape(ctx, cx, ny, 20, '#FFFFFF', '#4A90E2');
+          drawCloudShape(ctx, cx, ny, 20, n.isDouble ? '#FFE8A3' : '#FFFFFF', '#4A90E2');
         } else if (theme === 'starry') {
           const tailGrad = ctx.createLinearGradient(cx, ny, cx, ny - 46);
           tailGrad.addColorStop(0, 'rgba(247,210,117,0.85)');
           tailGrad.addColorStop(1, 'rgba(247,210,117,0)');
           ctx.fillStyle = tailGrad;
           ctx.fillRect(cx - 5, ny - 46, 10, 46);
-          drawStarShape(ctx, cx, ny, 16, 7, '#F7D275', '#FFF9F8');
+          drawStarShape(ctx, cx, ny, 16, 7, n.isDouble ? '#FF9E6D' : '#F7D275', '#FFF9F8');
         } else {
-          drawHeartShape(ctx, cx, ny, 18, '#F29EB0', '#FFF9F8');
+          drawHeartShape(ctx, cx, ny, 18, n.isDouble ? '#F7D275' : '#F29EB0', '#FFF9F8');
         }
       }
 
@@ -4476,4 +4374,4 @@ function shadeHex(hex, amt) {
     renderLoop();
   </script>
 </body>
-  </html>
+</html>
